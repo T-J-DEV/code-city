@@ -1,0 +1,266 @@
+[
+  [
+    [
+      "poe2-tracker",
+      "5a86451c24fd7aeec564edebc3cef55f2701f9a2",
+      "2026-12-18T04:15:23Z",
+      "docs: rewrite the README for scannability"
+    ],
+    [
+      "poe2-tracker",
+      "5cf48765de8448a18dcf71954850d903236ebecd",
+      "2026-12-18T03:37:32Z",
+      "test(ui): wait for the responsive drawer before checking layout"
+    ],
+    [
+      "poe2-tracker",
+      "4193e155e9c34fd12788956cadf96258a2f2041d",
+      "2026-12-18T03:37:32Z",
+      "fix(dashboard): use campaign checklist and saved goal order"
+    ],
+    [
+      "poe2-tracker",
+      "6936e0b91da47e558d73f35ad6f6b3566ebb5641",
+      "2026-12-18T03:35:13Z",
+      "test(dashboard): reproduce premature campaign completion"
+    ],
+    [
+      "poe2-tracker",
+      "02c35696cfb435ce2384910cd9fed24dbe82870a",
+      "2026-12-18T03:34:35Z",
+      "fix(ui): make navigation, themes and Material controls responsive across tracker pages"
+    ],
+    [
+      "poe2-tracker",
+      "d4c4f4a815a39b00e7e0131416ba412451f73b17",
+      "2026-12-18T03:27:57Z",
+      "test(ui): reproduce navigation and page overflow on live resize"
+    ],
+    [
+      "poe2-tracker",
+      "4ffd7130bea209ec6ae6065886c9c469228bf8ce",
+      "2026-12-18T03:23:10Z",
+      "docs: refresh the GGG account screenshot in the README"
+    ],
+    [
+      "poe2-tracker",
+      "f18500d4b7ecdf0cade13b517eb25a5c67e65235",
+      "2026-12-18T03:19:30Z",
+      "fix(account): stack item details and reflow narrow overview panels"
+    ],
+    [
+      "poe2-tracker",
+      "497c6e2d6ebb6b04dd777d3c9eae25d8614fafdb",
+      "2026-12-18T03:16:24Z",
+      "test(account): reproduce cramped item headers and mobile overflow"
+    ],
+    [
+      "poe2-tracker",
+      "f074a943089a877f34c74ffc11025cd05b601dc4",
+      "2026-12-17T05:37:49Z",
+      "refactor: share character progress defaults"
+    ],
+    [
+      "poe2-tracker",
+      "bdc3025aed568518395c56e4f743b8d618574ae2",
+      "2026-12-17T04:51:23Z",
+      "Merge pull request #2 from T-J-DEV/docs/python-test-suite"
+    ],
+    [
+      "poe2-tracker",
+      "c525e8a4405e9d913e33a0a097a10f9e11d489b6",
+      "2026-12-17T04:46:32Z",
+      "docs: document the Python regression suite"
+    ],
+    [
+      "poe2-tracker",
+      "f0fd575c8d89b1c6fd3c7274450b2c15be1c6029",
+      "2026-12-17T03:33:52Z",
+      "docs: add live character detail screenshot"
+    ],
+    [
+      "poe2-tracker",
+      "b0d79bd906b9bce177a8786ae15460c7ee68110a",
+      "2026-12-17T03:31:38Z",
+      "docs: update README dashboard screenshot"
+    ],
+    [
+      "poe2-tracker",
+      "24ce24e56f7ab85b7927e2db20cc5ccd16e2b363",
+      "2026-12-17T03:20:55Z",
+      "feat: add local-first PoE2 tracker and GGG character sync"
+    ],
+    [
+      "poe2-tracker",
+      "aa2667c8fb3452d1d75202c3fe9d3188c4153042",
+      "2026-12-16T13:11:26Z",
+      "Merge pull request #1 from TinyMemoria/improve-dev-workflows"
+    ],
+    [
+      "poe2-tracker",
+      "d9b26dc0668bc214b9e090033fa17231408dd9ed",
+      "2026-12-16T13:02:40Z",
+      "developer workflow improvements"
+    ],
+    [
+      "poe2-tracker",
+      "65033c2f92363445ff8c009a247d892a6409fba5",
+      "2026-12-16T09:42:40Z",
+      "Prevent equipment labels from truncating"
+    ],
+    [
+      "poe2-tracker",
+      "6e174fd0e1a0800b1abc860113dcec35392e6463",
+      "2026-12-16T09:17:37Z",
+      "Enable Angular DevTools development workflow"
+    ],
+    [
+      "poe2-tracker",
+      "2d749c05e0720122a6a05f0b5f4572e8b9d08036",
+      "2026-12-16T09:02:59Z",
+      "fix: make tracker portable and isolate account data"
+    ],
+    [
+      "poe2-tracker",
+      "6dfd1c23db5196d4e8c42f111778a6f92dbbcf2e",
+      "2026-12-16T07:22:44Z",
+      "style: polish tracker responsive layout"
+    ],
+    [
+      "poe2-tracker",
+      "df043776b7603b370db45fd199ef4852b2ead3c5",
+      "2026-12-16T07:03:44Z",
+      "feat: show GitHub updates in tracker"
+    ],
+    [
+      "poe2-tracker",
+      "dde899fceda399a447548e102ff44e490a9f0072",
+      "2026-12-16T06:54:10Z",
+      "feat(web): refresh character data every five minutes"
+    ],
+    [
+      "poe2-tracker",
+      "5901baaa08c4a8619e65bf73a068d96f576254d2",
+      "2026-12-16T06:43:39Z",
+      "docs: refresh README dashboard screenshot"
+    ],
+    [
+      "poe2-tracker",
+      "6b8640d3b700de9be43a598ef1719c8255697ea3",
+      "2026-12-16T06:38:25Z",
+      "style(web): apply Wraeclast HUD theme"
+    ],
+    [
+      "poe2-tracker",
+      "c0f5a0d4f99a1773bfa534c246c5cad4f35d2146",
+      "2026-12-16T04:19:09Z",
+      "web: Angular Material UI (toolbar, cards, chips, tabs, expansion panels, progress bar)"
+    ],
+    [
+      "poe2-tracker",
+      "c8a12783d1b2ecb683092645872cbd38110f9d45",
+      "2026-12-16T02:11:13Z",
+      "Fix OAuth connect: drop unregistered account:leagues scope"
+    ],
+    [
+      "poe2-tracker",
+      "e3bb87678e253e270a517dff4a91e941fb704a7c",
+      "2026-12-16T01:57:44Z",
+      "README: Windows 11 setup with dependency download URLs"
+    ],
+    [
+      "poe2-tracker",
+      "bba9f1c4d07e4bacb9e8a76ddd26e32fa8aa3ff5",
+      "2026-12-16T01:54:26Z",
+      "README rewrite with screenshot, architecture diagram, and scope notes; add MIT LICENSE"
+    ],
+    [
+      "poe2-tracker",
+      "139f1c78aa8df4d7e31112c145cbb0dd0abcbb0c",
+      "2026-12-16T01:49:51Z",
+      "Port tracker UI to Angular 22 standalone (signals, no router)"
+    ],
+    [
+      "poe2-tracker",
+      "3e813b980adc44996c80db8ec7903d7ee82f68c3",
+      "2026-12-16T01:26:58Z",
+      "PoE2 character tracker: stdlib server, OAuth proxy, data-workbench UI"
+    ]
+  ],
+  {
+    "5a86451c24fd7aeec564edebc3cef55f2701f9a2": [63, 76],
+    "5cf48765de8448a18dcf71954850d903236ebecd": [6, 0],
+    "4193e155e9c34fd12788956cadf96258a2f2041d": [7, 6],
+    "6936e0b91da47e558d73f35ad6f6b3566ebb5641": [24, 0],
+    "02c35696cfb435ce2384910cd9fed24dbe82870a": [497, 282],
+    "d4c4f4a815a39b00e7e0131416ba412451f73b17": [39, 0],
+    "4ffd7130bea209ec6ae6065886c9c469228bf8ce": [0, 0],
+    "f18500d4b7ecdf0cade13b517eb25a5c67e65235": [21, 18],
+    "497c6e2d6ebb6b04dd777d3c9eae25d8614fafdb": [43, 0],
+    "f074a943089a877f34c74ffc11025cd05b601dc4": [17, 2],
+    "bdc3025aed568518395c56e4f743b8d618574ae2": [2, 0],
+    "c525e8a4405e9d913e33a0a097a10f9e11d489b6": [2, 0],
+    "f0fd575c8d89b1c6fd3c7274450b2c15be1c6029": [2, 2],
+    "b0d79bd906b9bce177a8786ae15460c7ee68110a": [2, 0],
+    "24ce24e56f7ab85b7927e2db20cc5ccd16e2b363": [4460, 1465],
+    "aa2667c8fb3452d1d75202c3fe9d3188c4153042": [43, 13],
+    "d9b26dc0668bc214b9e090033fa17231408dd9ed": [43, 13],
+    "65033c2f92363445ff8c009a247d892a6409fba5": [22, 3],
+    "6e174fd0e1a0800b1abc860113dcec35392e6463": [260, 95],
+    "2d749c05e0720122a6a05f0b5f4572e8b9d08036": [838, 203],
+    "6dfd1c23db5196d4e8c42f111778a6f92dbbcf2e": [54, 35],
+    "df043776b7603b370db45fd199ef4852b2ead3c5": [113, 1],
+    "dde899fceda399a447548e102ff44e490a9f0072": [32, 4],
+    "5901baaa08c4a8619e65bf73a068d96f576254d2": [0, 0],
+    "6b8640d3b700de9be43a598ef1719c8255697ea3": [790, 122],
+    "c0f5a0d4f99a1773bfa534c246c5cad4f35d2146": [380, 90],
+    "c8a12783d1b2ecb683092645872cbd38110f9d45": [16, 9],
+    "e3bb87678e253e270a517dff4a91e941fb704a7c": [24, 0],
+    "bba9f1c4d07e4bacb9e8a76ddd26e32fa8aa3ff5": [100, 21],
+    "139f1c78aa8df4d7e31112c145cbb0dd0abcbb0c": [7687, 6],
+    "3e813b980adc44996c80db8ec7903d7ee82f68c3": [691, 0]
+  },
+  {
+    "poe2-tracker": {
+      "stars": 0,
+      "forks": 1,
+      "branch": "main",
+      "branches": [{ "name": "main" }],
+      "issues": [
+        {
+          "title": "docs: document the Python regression suite",
+          "number": 2,
+          "state": "closed",
+          "pull_request": {
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/pulls/2",
+            "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2",
+            "diff_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2.diff",
+            "patch_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2.patch",
+            "merged_at": "2026-12-17T04:51:23Z"
+          }
+        },
+        {
+          "title": "developer workflow improvements",
+          "number": 1,
+          "state": "closed",
+          "pull_request": {
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/pulls/1",
+            "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1",
+            "diff_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1.diff",
+            "patch_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1.patch",
+            "merged_at": "2026-12-16T13:11:27Z"
+          }
+        }
+      ],
+      "releases": [],
+      "languages": {
+        "TypeScript": 175426,
+        "Python": 61062,
+        "SCSS": 49305,
+        "HTML": 30566,
+        "JavaScript": 5651
+      }
+    }
+  },
+  "2026-12-20T11:53:08.627100+00:00"
+]

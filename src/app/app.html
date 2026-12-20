@@ -1,0 +1,133 @@
+<header>
+  <h1>Code City</h1>
+  <a href="https://github.com/T-J-DEV">T-J-DEV ↗</a
+  ><select aria-label="Repository" #project (change)="choose(project.value)">
+    <option value="">All repositories</option>
+    @for (name of names(); track name) {
+      <option [value]="name">{{ name }}</option>
+    }
+  </select>
+</header>
+<main>
+  <section aria-label="City explorer">
+    <div #frame class="frame">
+      <canvas
+        #cv
+        aria-label="City skyline. Use the commit list to select a tower by keyboard."
+      ></canvas
+      ><canvas #fx aria-hidden="true"></canvas><span #tip hidden></span>
+      <div class="tools">
+        <button (click)="orbit()">
+          {{ fly() ? "Stop" : "Flyover" }}</button><button
+          aria-label="Zoom out"
+          (click)="renderer()?.zoomBy(0.85)"
+        >
+          −</button
+        ><button aria-label="Zoom in" (click)="renderer()?.zoomBy(1.18)">
+          +</button
+        ><button (click)="fly.set(false); renderer()?.zoomBy(0)">Reset</button
+        ><button (click)="pause()">
+          {{ paused() ? "Resume FX" : "Pause FX" }}</button
+        ><button aria-label="Full screen" (click)="fullscreen(frame)">⛶</button>
+      </div>
+    </div>
+    <div class="timeline">
+      <button [disabled]="!n()" (click)="replay()">
+        {{ playing() ? "Pause" : "Replay" }}</button><input
+        #range
+        type="range"
+        aria-label="Commit timeline"
+        min="1"
+        [max]="commits().length || 1"
+        [value]="n()"
+        [disabled]="!n()"
+        (input)="seek(range.valueAsNumber)"
+      /><output>{{ n() }} / {{ commits().length }}</output
+      ><button (click)="seek(null)">Latest</button>
+    </div>
+    @if (current(); as c) {
+      <article>
+        <small
+          >{{ c[0] }} · {{ c[2] | date: "d MMM y, HH:mm" : "UTC" }} UTC ·
+          {{ c[1].slice(0, 7) }}</small
+        >
+        <h2>
+          <a
+            [href]="base + c[0] + '/commit/' + c[1]"
+            target="_blank"
+            rel="noopener"
+            >{{ c[3] }} ↗</a
+          >
+        </h2>
+        @if (data()[1][c[1]]; as diff) {
+          <small
+            ><b>+{{ diff[0] | number }}</b>
+            <em>−{{ diff[1] | number }}</em> lines</small
+          >
+        } @else {
+          <small>Line counts unavailable</small>
+        }
+      </article>
+    }
+    <details>
+      <summary>How to read the city</summary>
+      Drag to rotate. Select a tower to rewind. Each island is a repository.
+      Height reflects lines added and removed on a logarithmic scale. The city
+      shows up to 64 commits at a time, including all contributors on default
+      branches. Mint marks features, pink fixes, gold tests, blue documentation
+      and violet other work.
+    </details>
+  </section>
+  <aside>
+    <div class="heading">
+      <h2>Activity</h2>
+      <button [disabled]="feed.loading()" (click)="feed.sync()">
+        {{ feed.loading() ? "Refreshing…" : "Refresh" }}
+      </button>
+    </div>
+    <small cdkAriaLive="polite"
+      >{{ feed.notice() }} ·
+      {{ data()[3] | date: "d MMM y HH:mm" : "UTC" }} UTC</small
+    >
+    <nav aria-label="Activity view">
+      @for (t of tabs; track t) {
+        <button [attr.aria-pressed]="tab() === t" (click)="tab.set(t)">
+          {{ t }}
+        </button>
+      }
+    </nav>
+    @if (tab() === "Commits") {
+      <input
+        type="search"
+        aria-label="Search commits"
+        placeholder="Find a commit or SHA"
+        #search
+        [value]="query()"
+        (input)="query.set(search.value)"
+      />
+      <div class="log">
+        @for (row of rows(); track row.c[0] + row.c[1]) {
+          <button [attr.aria-current]="row.i === n()" (click)="seek(row.i)">
+            <small
+              >{{ row.c[2] | date: "dd MMM" : "UTC" }} &nbsp; {{ row.c[0] }} /
+              {{ row.c[1].slice(0, 7) }}</small
+            >{{ row.c[3] }}
+          </button>
+        } @empty {
+          <p>No matching commits.</p>
+        }
+      </div>
+    } @else {
+      <div class="log">
+        @for (item of details(); track $index) {
+          <a [href]="item.url" target="_blank" rel="noopener"
+            ><small>{{ item.detail }}</small
+            >{{ item.label }} ↗</a
+          >
+        } @empty {
+          <p>No {{ tab().toLowerCase() }} in this selection.</p>
+        }
+      </div>
+    }
+  </aside>
+</main>

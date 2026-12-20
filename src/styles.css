@@ -1,0 +1,276 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f4ed;
+  color: #202222;
+  font:
+    16px/1.4 Arial,
+    sans-serif;
+  --line: #cbc9be;
+  --ink: #16201f;
+  --accent: #ab391a;
+}
+header,
+main {
+  max-width: 1850px;
+  margin: auto;
+}
+header,
+.heading,
+.timeline,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+header {
+  padding: 19px 3vw;
+  border-bottom: 2px solid var(--ink);
+}
+h1,
+h2 {
+  margin: 0;
+  font:
+    normal 34px/1 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(36px, 4vw, 65px);
+  letter-spacing: -0.07em;
+}
+a,
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button,
+select,
+input {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+a:hover,
+button:hover,
+summary:hover {
+  color: var(--accent);
+}
+header a,
+small,
+output,
+select,
+.tools button,
+.timeline button {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+}
+header select {
+  margin-left: auto;
+  max-width: 40%;
+  padding: 7px;
+  border-bottom: 1px solid;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(335px, 28vw, 465px);
+  gap: 2.5vw;
+  padding: 2vw 3vw;
+}
+section,
+aside {
+  min-width: 0;
+}
+.frame {
+  height: clamp(420px, 56vh, 820px);
+  position: relative;
+  overflow: hidden;
+  background: #0a1032;
+}
+.frame:fullscreen {
+  height: 100vh;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+canvas + canvas,
+.frame span {
+  pointer-events: none;
+}
+.frame span {
+  position: absolute;
+  background: #fff;
+  padding: 8px;
+  max-width: 80%;
+  font-size: 13px;
+}
+.tools {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  gap: 0;
+  background: #080e22dc;
+  color: white;
+}
+.tools button {
+  padding: 10px 12px;
+}
+.tools button:hover {
+  background: #fff;
+  color: #141519;
+}
+.timeline {
+  border-bottom: 1px solid var(--line);
+  padding: 13px 0;
+}
+.timeline input {
+  flex: 1;
+  min-width: 30px;
+  accent-color: var(--accent);
+}
+.timeline button:first-child {
+  background: var(--ink);
+  padding: 8px 15px;
+  color: white;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.heading button,
+summary {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+article {
+  padding: 17px 0;
+}
+article h2 {
+  font-size: clamp(23px, 2.2vw, 36px);
+  margin: 8px 0;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+small {
+  color: #5a5c53;
+}
+b {
+  color: #086247;
+}
+em {
+  color: var(--accent);
+  font-style: normal;
+  margin-left: 8px;
+}
+nav {
+  display: flex;
+  gap: 0 17px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  border-block: 1px solid var(--line);
+}
+nav button {
+  padding: 9px 0;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+nav [aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+input[type="search"] {
+  padding: 10px;
+  width: 100%;
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.log {
+  overflow: auto;
+  max-height: 62vh;
+}
+.log > * {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.log small {
+  display: block;
+  margin-bottom: 4px;
+}
+.log [aria-current="true"] {
+  background: #e9e5d8;
+  box-shadow: inset 3px 0 var(--accent);
+}
+details {
+  font-size: 14px;
+  max-width: 70ch;
+}
+summary {
+  margin-bottom: 8px;
+}
+:focus-visible {
+  outline: 3px solid #297ac9;
+  outline-offset: -3px;
+}
+@media (max-width: 900px) {
+  main {
+    display: block;
+    padding: 0 0 28px;
+  }
+  aside,
+  section > *:not(.frame) {
+    margin-inline: 4vw;
+  }
+  aside {
+    margin-top: 28px;
+  }
+  .frame {
+    height: clamp(380px, 60vw, 550px);
+  }
+  .tools {
+    top: 8px;
+    left: 8px;
+  }
+  .tools button {
+    padding: 10px 8px;
+  }
+  header {
+    gap: 8px;
+    padding: 14px 4vw;
+  }
+  header a {
+    display: none;
+  }
+  header select {
+    max-width: 46%;
+  }
+  .timeline {
+    gap: 10px;
+  }
+  .log {
+    max-height: 70vh;
+  }
+}
