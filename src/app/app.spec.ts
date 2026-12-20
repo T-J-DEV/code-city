@@ -21,6 +21,8 @@ it("filters and restores the snapshot without changing the timeline", () => {
   const f = TestBed.createComponent(App);
   f.detectChanges();
   const root: HTMLElement = f.nativeElement;
+  const dialog = root.querySelector("dialog")!;
+  dialog.close = vi.fn();
   const input = root.querySelector("input[type=search]") as HTMLInputElement;
   const count = () => root.querySelectorAll(".log button").length;
   const initial = count();
