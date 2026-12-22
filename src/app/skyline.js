@@ -216,26 +216,6 @@ export function mount(cv, fx, tip, pick, manual) {
       rect(x, horizon + d * h * 0.43, rand() * 18, 1, light);
     }
     ctx.globalAlpha = 1;
-    for (const side of [-1, 1]) {
-      const anchor = side === 1 ? w : 0,
-        span = w * 0.32,
-        deck = h * 0.524;
-      const bridge = (u) => [anchor - side * span * u, deck + u * h * 0.029];
-      line(bridge(0), bridge(1), "#080f29", 6);
-      line(bridge(0), bridge(1), light, 1);
-      for (let j = 0; j <= 60; j++) {
-        const u = j / 60,
-          [x, y] = bridge(u),
-          top = y - h * (0.014 + 0.104 * (1 - abs(u - 0.4) * 1.65) ** 3);
-        line([x, y], [x, top], "#0b1535", j === 24 ? 6 : 0.85);
-        rect(x, top, 2, 1.6, "#fff0c6");
-        if (j === 24) {
-          rect(x - 3, top - 9, 6, y - top + 23, "#111634");
-          glow(x, top - 9, 8, "#ff416aaa");
-          rect(x - 1, top - 10, 2, 2, "#fff");
-        }
-      }
-    }
     const end = items.length ? +range.value : 0,
       start = max(0, end - 64),
       blocks = items.slice(start, end).map((row, k) => ({
@@ -298,16 +278,14 @@ export function mount(cv, fx, tip, pick, manual) {
       marker = null,
       beacons = [],
       locations = [],
-      districts = [],
       di = 0;
-    for (let [name, group] of groups) {
+    for (const group of groups.values()) {
       let cx = ((di % side) - (side - 1) / 2) * (size + 1),
         cyy =
           (Math.floor(di / side) - (Math.ceil(groups.size / side) - 1) / 2) *
           (size + 1);
       di++;
       let R = size / 2 + 0.18;
-      districts.push([cx, cyy, R, name]);
       let coords = [];
       for (let i = 0; i < size * size; i++) {
         let x = (i % size) - (size - 1) / 2,
@@ -349,41 +327,33 @@ export function mount(cv, fx, tip, pick, manual) {
         tile(cx + x, cyy + y, 0.02, 0.36, "#101c32");
       }
     }
-    if (districts.length === 1) {
-      const R = districts[0][2];
-      for (let k of [-1, 1]) {
-        let a = P(R * k, 0),
-          b = P((R + 16) * k, 0);
-        if (abs(a[0] - b[0]) < scale * 4) continue;
-        let at = (t, z = 0) => [
-          a[0] + ((b[0] - a[0]) * t) / 16,
-          a[1] + ((b[1] - a[1]) * t) / 16 - z * scale,
-        ];
-        line(a, b, "#060b20", scale * 0.19);
-        line(a, b, "#62c7ff", 1);
-        paths.push([a, b]);
-        for (let n = 1; n < 13; n += 2) {
-          line(at(n, -0.65), at(n), "#09102a", scale * 0.09);
-          line(at(n), at(n, 0.13), "#ffc695", 1);
-          glow(...at(n, 0.13), 6, "#ffae54aa");
-        }
-        for (let n of [1.6, 4.2]) {
-          line(at(n, -0.12), at(n, 1.14), "#07132b", scale * 0.106);
-          line(at(n), at(n, 1.13), "#729dc2", 1.4);
-          glow(...at(n, 1.14), 5, "#ff3366");
-          line(at(n, 1.14), at(n === 1.6 ? 0 : 6.1, 0.06), "#a7bffc", 0.84);
-        }
-        for (let i = 0; i < 32; i++) {
-          let t = i / 32,
-            u = 1.6 + t * 2.6,
-            height = 0.33 + 3.08 * (t - 0.5) ** 2;
-          line(
-            at(u, height),
-            at(u + 0.08125, 0.33 + 3.08 * (t + 1 / 32 - 0.5) ** 2),
-            "#adfaff",
-            1,
-          );
-          line(at(u), at(u, height), "#92a9ef88", 0.65);
+    const waterfront = paths.flat();
+    for (const direction of [-1, 1]) {
+      if (!waterfront.length) break;
+      const [xEnd, yEnd] = waterfront.reduce((best, point) =>
+        direction * (point[0] - best[0]) > 0 ? point : best,
+      );
+      const anchor = direction === 1 ? w : 0;
+      const span = (anchor - xEnd) * direction;
+      if (span <= 0) continue;
+      const rise = min(h * 0.12, span * 0.42);
+      const bridge = (u) => [
+        xEnd + direction * span * (1 - u),
+        yEnd - rise * 0.24 * (1 - u),
+      ];
+      paths.push([bridge(0), bridge(1)]);
+      line(bridge(0), bridge(1), "#080f29", 6);
+      line(bridge(0), bridge(1), light, 1);
+      for (let j = 0; j <= 60; j++) {
+        const u = j / 60,
+          [x, y] = bridge(u),
+          top = y - rise * (0.12 + 0.87 * (1 - abs(u - 0.4) * 1.65) ** 3);
+        line([x, y], [x, top], "#0b1535", j === 24 ? 6 : 0.85);
+        rect(x, top, 2, 1.6, "#fff0c6");
+        if (j === 24) {
+          rect(x - 3, top - 9, 6, y - top + 23, "#111634");
+          glow(x, top - 9, 8, "#ff416aaa");
+          rect(x - 1, top - 10, 2, 2, "#fff");
         }
       }
     }
@@ -646,7 +616,10 @@ export function mount(cv, fx, tip, pick, manual) {
   cv.onpointercancel = () => (drag = null);
   cv.onpointerleave = () => (tip.hidden = true);
 
-  const resize = new ResizeObserver(() => draw());
+  const resize = new ResizeObserver(() => {
+    tip.hidden = true;
+    draw();
+  });
   resize.observe(cv);
   raf = requestAnimationFrame(loop);
   return {

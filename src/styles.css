@@ -90,8 +90,7 @@ option {
 }
 .frame {
   position: relative;
-  height: calc(100svh - 148px);
-  min-height: 420px;
+  min-height: 240px;
   overflow: hidden;
 }
 .frame:fullscreen {
@@ -317,9 +316,6 @@ input[type="search"] {
     padding-left: 10px;
     word-spacing: 0;
   }
-  .frame {
-    height: calc(100svh - 185px);
-  }
   .tools,
   .timeline {
     gap: 10px;
@@ -372,9 +368,6 @@ input[type="search"] {
   }
   .tools button:first-child:before {
     display: none;
-  }
-  .frame {
-    height: calc(100svh - 200px);
   }
   header select {
     min-width: 0;
@@ -470,7 +463,28 @@ input[type="search"] {
   .timeline output {
     font-size: 10px;
   }
-  .frame {
-    min-height: 520px;
-  }
+}
+main > section {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.frame:fullscreen { min-height: 0; }
+.byline { overflow-wrap: anywhere; }
+@media (max-width: 850px), (max-height: 650px) {
+  header { padding-block: 10px; }
+}
+@media (max-height: 650px) {
+  .intro { display: none; }
+  .tools { padding-block: 15px 4px; }
+  .timeline { padding-block: 3px; }
+  article { padding-top: 5px; row-gap: 3px; }
+  article h2 { font-size: 16px; }
+  .frame app-lighting { top: 56px; bottom: auto; }
+}
+@media (max-height: 480px) {
+  .frame { min-height: 207px; }
+  article small { display: none; }
+  .frame app-lighting { top: 49px; right: 2vw; transform: none; }
 }
