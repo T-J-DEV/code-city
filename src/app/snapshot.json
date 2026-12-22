@@ -1,6 +1,36 @@
 [
   [
     [
+      "code-city",
+      "5105af9edde5136bb5f56d77d12d71bbf98cad7f",
+      "2026-12-20T15:04:23Z",
+      "Serve the Angular browser build at city.kempysnetwork.org with Workers"
+    ],
+    [
+      "code-city",
+      "eae6e964353cc6513cd11dc5d4e1b5fb5164c743",
+      "2026-12-20T14:45:48Z",
+      "Build and publish Angular to GitHub Pages on pushes to main"
+    ],
+    [
+      "code-city",
+      "5a476678a15ee99c37c26101546c5dc1b463a791",
+      "2026-12-20T14:36:15Z",
+      "Give the skyline a full-width dark view and move GitHub activity into a drawer"
+    ],
+    [
+      "code-city",
+      "13a0816a7c310bdac951389e14746522d1fea515",
+      "2026-12-20T14:02:25Z",
+      "Move Code City to Angular and pair the skyline with a searchable commit ledger"
+    ],
+    [
+      "code-city",
+      "db32be96e30638925e8c75abefd95067d92874f0",
+      "2026-12-20T13:01:06Z",
+      "Build Code City from public GitHub activity"
+    ],
+    [
       "poe2-tracker",
       "5a86451c24fd7aeec564edebc3cef55f2701f9a2",
       "2026-12-18T04:15:23Z",
@@ -218,49 +248,281 @@
     "e3bb87678e253e270a517dff4a91e941fb704a7c": [24, 0],
     "bba9f1c4d07e4bacb9e8a76ddd26e32fa8aa3ff5": [100, 21],
     "139f1c78aa8df4d7e31112c145cbb0dd0abcbb0c": [7687, 6],
-    "3e813b980adc44996c80db8ec7903d7ee82f68c3": [691, 0]
+    "3e813b980adc44996c80db8ec7903d7ee82f68c3": [691, 0],
+    "5105af9edde5136bb5f56d77d12d71bbf98cad7f": [12, 0],
+    "eae6e964353cc6513cd11dc5d4e1b5fb5164c743": [42, 0],
+    "5a476678a15ee99c37c26101546c5dc1b463a791": [275, 240],
+    "13a0816a7c310bdac951389e14746522d1fea515": [12292, 0],
+    "db32be96e30638925e8c75abefd95067d92874f0": [208, 0]
   },
   {
+    "code-city": {
+      "stars": 0,
+      "forks": 0,
+      "branch": "main",
+      "branches": [
+        {
+          "name": "main",
+          "commit": {
+            "sha": "5105af9edde5136bb5f56d77d12d71bbf98cad7f",
+            "url": "https://api.github.com/repos/T-J-DEV/code-city/commits/5105af9edde5136bb5f56d77d12d71bbf98cad7f"
+          },
+          "protected": false
+        }
+      ],
+      "languages": {
+        "HTML": 73146,
+        "JavaScript": 22074,
+        "TypeScript": 10074,
+        "CSS": 4421
+      },
+      "issues": [],
+      "releases": [],
+      "runs": [
+        {
+          "name": "Publish Code City",
+          "conclusion": "failure",
+          "status": "completed",
+          "id": 50641317634
+        },
+        {
+          "name": "Publish Code City",
+          "conclusion": "failure",
+          "status": "completed",
+          "id": 50639356183
+        },
+        {
+          "name": "pages build and deployment",
+          "conclusion": "success",
+          "status": "completed",
+          "id": 50638354251
+        },
+        {
+          "name": "pages build and deployment",
+          "conclusion": "success",
+          "status": "completed",
+          "id": 50634770880
+        },
+        {
+          "name": "pages build and deployment",
+          "conclusion": "success",
+          "status": "completed",
+          "id": 50628752931
+        }
+      ],
+      "failed": true
+    },
     "poe2-tracker": {
       "stars": 0,
       "forks": 1,
       "branch": "main",
-      "branches": [{ "name": "main" }],
-      "issues": [
+      "branches": [
         {
-          "title": "docs: document the Python regression suite",
-          "number": 2,
-          "state": "closed",
-          "pull_request": {
-            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/pulls/2",
-            "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2",
-            "diff_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2.diff",
-            "patch_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2.patch",
-            "merged_at": "2026-12-17T04:51:23Z"
-          }
-        },
-        {
-          "title": "developer workflow improvements",
-          "number": 1,
-          "state": "closed",
-          "pull_request": {
-            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/pulls/1",
-            "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1",
-            "diff_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1.diff",
-            "patch_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1.patch",
-            "merged_at": "2026-12-16T13:11:27Z"
-          }
+          "name": "main",
+          "commit": {
+            "sha": "5a86451c24fd7aeec564edebc3cef55f2701f9a2",
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/commits/5a86451c24fd7aeec564edebc3cef55f2701f9a2"
+          },
+          "protected": false
         }
       ],
-      "releases": [],
       "languages": {
         "TypeScript": 175426,
         "Python": 61062,
         "SCSS": 49305,
         "HTML": 30566,
         "JavaScript": 5651
-      }
+      },
+      "issues": [
+        {
+          "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/2",
+          "repository_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker",
+          "labels_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/2/labels{/name}",
+          "comments_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/2/comments",
+          "events_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/2/events",
+          "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2",
+          "id": 7069875073,
+          "node_id": "PR_kwDOWVJjv88AAAABXnkz9g",
+          "number": 2,
+          "title": "docs: document the Python regression suite",
+          "user": {
+            "login": "T-J-DEV",
+            "id": 7834647,
+            "node_id": "MDQ6VXNlcjc4MzQ2NDc=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7834647?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/T-J-DEV",
+            "html_url": "https://github.com/T-J-DEV",
+            "followers_url": "https://api.github.com/users/T-J-DEV/followers",
+            "following_url": "https://api.github.com/users/T-J-DEV/following{/other_user}",
+            "gists_url": "https://api.github.com/users/T-J-DEV/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/T-J-DEV/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/T-J-DEV/subscriptions",
+            "organizations_url": "https://api.github.com/users/T-J-DEV/orgs",
+            "repos_url": "https://api.github.com/users/T-J-DEV/repos",
+            "events_url": "https://api.github.com/users/T-J-DEV/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/T-J-DEV/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "closed",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 0,
+          "created_at": "2026-12-17T04:46:35Z",
+          "updated_at": "2026-12-17T05:41:26Z",
+          "closed_at": "2026-12-17T04:51:23Z",
+          "assignee": null,
+          "author_association": "OWNER",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/pulls/2",
+            "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2",
+            "diff_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2.diff",
+            "patch_url": "https://github.com/T-J-DEV/poe2-tracker/pull/2.patch",
+            "merged_at": "2026-12-17T04:51:23Z"
+          },
+          "body": "Adds the Python test-suite command to the Development section (verified: 26 tests, offline, ~4s).\n\nAlso the first end-to-end test of the autopilot's new PR review + auto-merge step: the hourly job should read this diff, run the suites, and squash-merge if clean.",
+          "closed_by": {
+            "login": "T-J-DEV",
+            "id": 7834647,
+            "node_id": "MDQ6VXNlcjc4MzQ2NDc=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7834647?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/T-J-DEV",
+            "html_url": "https://github.com/T-J-DEV",
+            "followers_url": "https://api.github.com/users/T-J-DEV/followers",
+            "following_url": "https://api.github.com/users/T-J-DEV/following{/other_user}",
+            "gists_url": "https://api.github.com/users/T-J-DEV/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/T-J-DEV/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/T-J-DEV/subscriptions",
+            "organizations_url": "https://api.github.com/users/T-J-DEV/orgs",
+            "repos_url": "https://api.github.com/users/T-J-DEV/repos",
+            "events_url": "https://api.github.com/users/T-J-DEV/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/T-J-DEV/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/2/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/2/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null
+        },
+        {
+          "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/1",
+          "repository_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker",
+          "labels_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/1/labels{/name}",
+          "comments_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/1/comments",
+          "events_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/1/events",
+          "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1",
+          "id": 7052957853,
+          "node_id": "PR_kwDOWVJjv88AAAABXZ6e0w",
+          "number": 1,
+          "title": "developer workflow improvements",
+          "user": {
+            "login": "TinyMemoria",
+            "id": 144521819,
+            "node_id": "U_kgDOCJ06Ww",
+            "avatar_url": "https://avatars.githubusercontent.com/u/144521819?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/TinyMemoria",
+            "html_url": "https://github.com/TinyMemoria",
+            "followers_url": "https://api.github.com/users/TinyMemoria/followers",
+            "following_url": "https://api.github.com/users/TinyMemoria/following{/other_user}",
+            "gists_url": "https://api.github.com/users/TinyMemoria/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/TinyMemoria/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/TinyMemoria/subscriptions",
+            "organizations_url": "https://api.github.com/users/TinyMemoria/orgs",
+            "repos_url": "https://api.github.com/users/TinyMemoria/repos",
+            "events_url": "https://api.github.com/users/TinyMemoria/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/TinyMemoria/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "closed",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 1,
+          "created_at": "2026-12-16T13:09:38Z",
+          "updated_at": "2026-12-16T13:11:39Z",
+          "closed_at": "2026-12-16T13:11:27Z",
+          "assignee": null,
+          "author_association": "CONTRIBUTOR",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/pulls/1",
+            "html_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1",
+            "diff_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1.diff",
+            "patch_url": "https://github.com/T-J-DEV/poe2-tracker/pull/1.patch",
+            "merged_at": "2026-12-16T13:11:27Z"
+          },
+          "body": "improved dev workflow.\n\n```npm start``` starts python BE alongside FE.\n\nprettier was installed but not being used, ```npm run format``` now provides formatting recommendations.\n(the format recommendations were not applied in this PR)\n\nanalytics question is now suppressed so you are not prompted on every start.",
+          "closed_by": {
+            "login": "T-J-DEV",
+            "id": 7834647,
+            "node_id": "MDQ6VXNlcjc4MzQ2NDc=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/7834647?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/T-J-DEV",
+            "html_url": "https://github.com/T-J-DEV",
+            "followers_url": "https://api.github.com/users/T-J-DEV/followers",
+            "following_url": "https://api.github.com/users/T-J-DEV/following{/other_user}",
+            "gists_url": "https://api.github.com/users/T-J-DEV/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/T-J-DEV/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/T-J-DEV/subscriptions",
+            "organizations_url": "https://api.github.com/users/T-J-DEV/orgs",
+            "repos_url": "https://api.github.com/users/T-J-DEV/repos",
+            "events_url": "https://api.github.com/users/T-J-DEV/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/T-J-DEV/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "reactions": {
+            "url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/1/reactions",
+            "total_count": 1,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 1,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/T-J-DEV/poe2-tracker/issues/1/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null
+        }
+      ],
+      "releases": [],
+      "runs": [],
+      "failed": false
     }
   },
-  "2026-12-20T11:53:08.627100+00:00"
+  "2026-12-22T03:18:04.212Z"
 ]

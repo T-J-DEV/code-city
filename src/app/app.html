@@ -7,11 +7,11 @@
       /></svg
     >Code City
   </h1>
-  <a href="https://github.com/T-J-DEV">T-J-DEV ↗</a
-  ><select aria-label="Repository" #project (change)="choose(project.value)">
-    <option value="">All repositories</option>
+  <a href="https://github.com/T-J-DEV">Kempy on GitHub ↗</a
+  ><select aria-label="Project" #project (change)="choose(project.value)">
+    <option value="">All projects</option>
     @for (name of names(); track name) {
-    <option [value]="name">{{ name }}</option>
+    <option [value]="name">{{ projectName(name) }}</option>
     }
   </select>
   <button class="open" (click)="drawer.showModal()">Activity ☰</button>
@@ -21,9 +21,16 @@
     <div #frame class="frame">
       <canvas
         #cv
-        aria-label="City skyline. Use the commit list to select a tower by keyboard."
+        aria-label="City skyline. Use the update list to select a tower by keyboard."
       ></canvas
       ><canvas #fx aria-hidden="true"></canvas><span #tip hidden></span>
+      <div class="intro">
+        <strong>Every tower is an update.</strong>
+        <p>
+          Explore Kempy’s projects. Drag to rotate the city or pick a tower to
+          see what changed.
+        </p>
+      </div>
       <div class="tools">
         <button (click)="orbit()">{{ fly() ? "Stop" : "Flyover" }}</button
         ><button aria-label="Zoom out" (click)="renderer()?.zoomBy(0.85)">
@@ -32,41 +39,41 @@
           +</button
         ><button (click)="fly.set(false); renderer()?.zoomBy(0)">Reset</button
         ><button (click)="pause()">
-          {{ paused() ? "Resume FX" : "Pause FX" }}</button
+          {{ paused() ? "Resume effects" : "Pause effects" }}</button
         ><button aria-label="Full screen" (click)="fullscreen(frame)">⛶</button>
       </div>
     </div>
     @if (current(); as c) {
     <article>
-      <small
-        >{{ c[0] }} · {{ c[2] | date: "d MMM y, HH:mm" : "UTC" }} UTC · {{
-        c[1].slice(0, 7) }}</small
-      >
+      <div class="byline">
+        {{ projectName(c[0]) }}
+        <time [attr.datetime]="c[2]">{{ c[2] | date: 'd MMM y' }}</time>
+      </div>
       <h2>
         <a
           [href]="base + c[0] + '/commit/' + c[1]"
           target="_blank"
           rel="noopener"
-          >{{ c[3] }} ↗</a
+          >{{ stories[c[1]] || c[3] }} ↗</a
         >
       </h2>
       @if (data()[1][c[1]]; as diff) {
       <small
-        ><b>+{{ diff[0] | number }}</b>
-        <em>−{{ diff[1] | number }}</em> lines</small
+        ><b>{{ diff[0] | number }} lines added</b>
+        <em>{{ diff[1] | number }} removed</em></small
       >
-      } @else {
-      <small>Line counts unavailable</small>
       }
     </article>
+    } @else {
+    <article>No updates for this project yet.</article>
     }
     <div class="timeline">
       <button [disabled]="!n()" (click)="replay()">
-        {{ playing() ? "Pause" : "Replay" }}</button
+        {{ playing() ? "Pause" : "Watch it grow" }}</button
       ><input
         #range
         type="range"
-        aria-label="Commit timeline"
+        aria-label="Update timeline"
         min="1"
         [max]="commits().length || 1"
         [value]="n()"
@@ -91,10 +98,10 @@
       >
       <details>
         <summary>How to read the city</summary>
-        Drag to rotate. Select a tower to rewind. Each island is a repository.
-        Height reflects lines added and removed on a logarithmic scale. The city
-        shows up to 64 commits at a time, including all contributors on default
-        branches. Mint marks features, pink fixes, gold tests, blue
+        Drag to rotate. Select a tower to rewind. Each island is a project.
+        Taller buildings generally mean more lines changed, not more time spent.
+        The city shows up to 64 updates at a time, including work by other
+        contributors. Mint marks features, pink fixes, gold tests, blue
         documentation and violet other work.
       </details>
       <nav aria-label="Activity view">
@@ -104,11 +111,11 @@
         </button>
         }
       </nav>
-      @if (tab() === "Commits") {
+      @if (tab() === "Updates") {
       <input
         type="search"
-        aria-label="Search commits"
-        placeholder="Find a commit or SHA"
+        aria-label="Search updates"
+        placeholder="Search updates or projects"
         #search
         [value]="query()"
         (input)="query.set(search.value)"
@@ -122,10 +129,10 @@
           <small
             >{{ row.c[2] | date: "dd MMM" : "UTC" }} &nbsp; {{ row.c[0] }} / {{
             row.c[1].slice(0, 7) }}</small
-          >{{ row.c[3] }}
+          >{{ stories[row.c[1]] || row.c[3] }}
         </button>
         } @empty {
-        <p>No matching commits.</p>
+        <p>No matching updates.</p>
         }
       </div>
       } @else {

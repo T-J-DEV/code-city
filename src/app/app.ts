@@ -1,3 +1,4 @@
+import stories from "./stories.json";
 import {
   Component,
   computed,
@@ -23,7 +24,7 @@ export class App {
   data = this.feed.data;
   repo = signal("");
   query = signal("");
-  tab = signal("Commits");
+  tab = signal("Updates");
   paused = signal(matchMedia("(prefers-reduced-motion: reduce)").matches);
   fly = signal(false);
   playing = signal(false);
@@ -45,15 +46,30 @@ export class App {
     Math.min(this.cursor() ?? this.commits().length, this.commits().length),
   );
   current = computed(() => this.commits()[this.n() - 1]);
+  readonly stories: Record<string, string> = stories;
+  projectName(name: string) {
+    return name === "poe2-tracker"
+      ? "Path of Exile 2 Tracker"
+      : name === "code-city"
+        ? "Code City"
+        : name;
+  }
   rows = computed(() => {
     const q = this.query().trim().toLowerCase();
     return this.commits()
       .map((c, i) => ({ c, i: i + 1 }))
       .reverse()
-      .filter(({ c }) => !q || c.join(" ").toLowerCase().includes(q));
+      .filter(
+        ({ c }) =>
+          !q ||
+          [...c, this.stories[c[1]], this.projectName(c[0])]
+            .join(" ")
+            .toLowerCase()
+            .includes(q),
+      );
   });
   tabs = [
-    "Commits",
+    "Updates",
     "Projects",
     "Languages",
     "Branches",

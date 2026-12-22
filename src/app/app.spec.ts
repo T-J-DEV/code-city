@@ -27,6 +27,12 @@ it("filters and restores the snapshot without changing the timeline", () => {
   const count = () => root.querySelectorAll(".log button").length;
   const initial = count();
   expect(initial).toBeGreaterThan(0);
+  input.value = "own address";
+  input.dispatchEvent(new Event("input"));
+  f.detectChanges();
+  expect(root.querySelector(".log")?.textContent).toContain(
+    "city.kempysnetwork.org",
+  );
   input.value = "never-matching-query";
   input.dispatchEvent(new Event("input"));
   f.detectChanges();
@@ -39,7 +45,9 @@ it("filters and restores the snapshot without changing the timeline", () => {
   btn.click();
   f.detectChanges();
   expect(root.querySelector("article a")?.textContent).toContain(
-    f.componentInstance.commits()[initial - 2][3],
+    f.componentInstance.stories[
+      f.componentInstance.commits()[initial - 2][1]
+    ] || f.componentInstance.commits()[initial - 2][3],
   );
   f.destroy();
   vi.restoreAllMocks();

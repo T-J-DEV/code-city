@@ -146,19 +146,67 @@ article,
   margin: 0 3vw;
 }
 article {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  border-top: 1px solid var(--line);
-  padding-top: 13px;
-  gap: 4px;
+  row-gap: 7px;
+}
+.byline {
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 14px;
+}
+time {
+  margin-left: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.intro {
+  position: absolute;
+  top: 82px;
+  left: 3vw;
+  pointer-events: none;
+  text-shadow: 0 2px 14px #030825;
+}
+.intro strong {
+  font:
+    italic clamp(30px, 3.5vw, 62px)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+}
+.intro p {
+  max-width: 365px;
+  margin: 10px 0;
+  color: #eff6ff;
+  font-size: 16px;
+  text-wrap: balance;
+}
+.frame:fullscreen .intro {
+  display: none;
+}
+.timeline button:first-child {
+  background: var(--gold);
+  border-radius: 5px;
+  padding: 0 16px;
+  color: #211809;
+  font-weight: bold;
+  min-width: 135px;
+}
+.timeline button:first-child:hover {
+  background: #ffdda9;
+}
+.timeline input {
+  cursor: pointer;
+  min-height: 36px;
 }
 small,
 output {
   font: 12px/1.5 monospace;
   color: var(--muted);
 }
-article small:last-child {
+article small {
   grid-area: 1/2;
 }
 b {
@@ -294,5 +342,56 @@ input[type="search"] {
   }
   dialog {
     padding: 18px;
+  }
+}
+@media (max-width: 850px) {
+  .intro {
+    top: 65px;
+    left: 4vw;
+  }
+  .intro p {
+    font-size: 14px;
+    max-width: min(58vw, 330px);
+    margin-top: 6px;
+  }
+  .intro strong {
+    font-size: clamp(23px, 5vw, 32px);
+  }
+  .tools {
+    gap: 8px;
+  }
+  .timeline button:first-child {
+    min-width: 100px;
+    padding: 0 7px;
+  }
+  .byline {
+    font-size: 13px;
+  }
+  .tools button[aria-label] {
+    min-width: 22px;
+  }
+  .tools button:first-child:before {
+    display: none;
+  }
+  .frame {
+    height: calc(100svh - 200px);
+  }
+  header select {
+    min-width: 0;
+    max-width: 31%;
+  }
+}
+@media (max-width: 360px) {
+  .tools {
+    gap: 5px;
+  }
+  .tools button {
+    font-size: 11px;
+  }
+  .open {
+    padding-left: 5px;
+  }
+  header {
+    gap: 5px;
   }
 }

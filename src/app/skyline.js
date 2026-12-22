@@ -86,7 +86,7 @@ export function mount(cv, fx, tip, pick, manual) {
       0,
       w,
       h,
-      grad(0, horizon, "#02081b", "#162454", "#833482", "#ff7751"),
+      grad(0, horizon, "#030b22", "#243779", "#ae468b", "#ff975d"),
     );
     glow(w * 0.73, h * 0.34, h * 0.45, "#ff89558a");
     for (let i = 0; i < 420; i++)
@@ -430,7 +430,7 @@ export function mount(cv, fx, tip, pick, manual) {
       ctx.textAlign = "center";
       rect(x - 32, y - 36, 64, 18, "#061023");
       ctx.fillStyle = c;
-      ctx.fillText(items[end - 1][1].slice(0, 7), x, y - 23);
+      ctx.fillText(`No. ${end}`, x, y - 23);
     }
     scene = { paths, beacons, locations, marker, w, h, cy };
     if (still) animate(0);
@@ -470,11 +470,6 @@ export function mount(cv, fx, tip, pick, manual) {
       dot(x + 6, y, "#fb75ac", 1.6);
       f.fillStyle = "#c6e9ff";
       f.fillRect(x - 4, y - 2, 8, 4);
-    }
-    let failed = ps.some(([, e]) => e.failed);
-    if (failed) {
-      f.fillStyle = "#02071e69";
-      f.fillRect(0, 0, w, h);
     }
     f.shadowBlur = 0;
     let recent = (scene.recent ??= items
