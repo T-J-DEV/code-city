@@ -1,5 +1,6 @@
 export function mount(cv, fx, tip, pick, manual) {
-  let items = [],
+  let sky = "Sunset",
+    items = [],
     stats = {},
     records = [],
     hits = [],
@@ -80,33 +81,66 @@ export function mount(cv, fx, tip, pick, manual) {
       g.addColorStop(1, c.slice(0, 7) + "00");
       rect(x - r, y - r, r * 2, r * 2, g);
     }
-    const horizon = h * 0.46;
+    const night = sky === "Midnight",
+      dawn = sky === "Dawn",
+      horizon = h * 0.47;
+    const light = night ? "#79efff" : dawn ? "#ffdfce" : "#ff853f";
     rect(
       0,
       0,
       w,
       h,
-      grad(0, horizon, "#030b22", "#243779", "#ae468b", "#ff975d"),
+      grad(
+        0,
+        horizon,
+        ...(night
+          ? ["#01051b", "#0c1952", "#36349d", "#23bbce"]
+          : dawn
+            ? ["#061936", "#145585", "#6fc4cc", "#ffc8ae"]
+            : ["#04091f", "#252765", "#952f82", "#ff5360", "#ffb554"]),
+      ),
     );
-    glow(w * 0.73, h * 0.34, h * 0.45, "#ff89558a");
+    glow(w * 0.73, h * 0.34, h * 0.45, light + "75");
     for (let i = 0; i < 420; i++)
       rect(rand() * w, rand() * h * 0.32, rand() * 1.4, 1, "#e4faff85");
     let sunX = w * 0.79,
-      sunY = h * 0.29;
-    glow(sunX, sunY, h * 0.19, "#ff7b4caa");
+      sunY = h * 0.31;
+    glow(sunX, sunY, h * 0.19, light + "aa");
     ctx.fillStyle = grad(
       sunY - h * 0.083,
       sunY + h * 0.083,
-      "#fff5b0",
-      "#ff6744",
+      "#ffffed",
+      night ? "#8becff" : dawn ? "#ffcebb" : "#ff943c",
     );
     ctx.beginPath();
-    ctx.arc(sunX, sunY, min(w * 0.102, h * 0.092), 0, 2 * PI);
+    ctx.arc(sunX, sunY, min(w * 0.118, h * 0.107), 0, 2 * PI);
     ctx.fill();
     for (let i = 0; i < 120; i++) {
       let x = rand() * w,
         y = h * (0.18 + rand() * 0.24);
       rect(x, y, rand() * w * 0.14, rand() * 1.6, "#ffadac22");
+    }
+    for (let layer = 0; layer < 3; layer++) {
+      ctx.beginPath();
+      ctx.moveTo(0, horizon);
+      for (let x = 0; x <= w + 3; x += 3) {
+        const u = x / w;
+        const ridge =
+          0.059 * abs(sin(9 * u + layer)) +
+          0.019 * sin(39 * u + layer) +
+          0.012 * sin(86 * u + layer) +
+          rand() * 0.008;
+        ctx.lineTo(
+          x,
+          horizon -
+            h *
+              (0.117 + ridge - layer * 0.03) *
+              (0.55 + 0.45 * abs(cos(6 * u))),
+        );
+      }
+      ctx.lineTo(w, horizon);
+      ctx.fillStyle = ["#21185244", "#20184f66", "#11154088"][layer];
+      ctx.fill();
     }
     for (let i = 0; i < 42; i++) {
       let x = rand() * w,
@@ -137,7 +171,19 @@ export function mount(cv, fx, tip, pick, manual) {
         x += a * 0.9;
       }
     }
-    rect(0, horizon, w, h, grad(horizon, h, "#452b61", "#102245", "#050b22"));
+    rect(
+      0,
+      horizon,
+      w,
+      h,
+      grad(
+        horizon,
+        h,
+        night ? "#12477d" : dawn ? "#396486" : "#622d68",
+        "#102245",
+        "#050b22",
+      ),
+    );
     for (let i = 0; i < 2900; i++) {
       let x = rand() * w,
         y = horizon + rand() * h * 0.54;
@@ -163,6 +209,33 @@ export function mount(cv, fx, tip, pick, manual) {
           c + "54",
         );
     }
+    for (let i = 0; i < 900; i++) {
+      const d = rand() ** 2,
+        x = sunX + (rand() - 0.5) * (1 + d) * min(w * 0.2, h * 0.24) * rand();
+      ctx.globalAlpha = (1 - d) * rand() * 0.65;
+      rect(x, horizon + d * h * 0.43, rand() * 18, 1, light);
+    }
+    ctx.globalAlpha = 1;
+    for (const side of [-1, 1]) {
+      const anchor = side === 1 ? w : 0,
+        span = w * 0.32,
+        deck = h * 0.524;
+      const bridge = (u) => [anchor - side * span * u, deck + u * h * 0.029];
+      line(bridge(0), bridge(1), "#080f29", 6);
+      line(bridge(0), bridge(1), light, 1);
+      for (let j = 0; j <= 60; j++) {
+        const u = j / 60,
+          [x, y] = bridge(u),
+          top = y - h * (0.014 + 0.104 * (1 - abs(u - 0.4) * 1.65) ** 3);
+        line([x, y], [x, top], "#0b1535", j === 24 ? 6 : 0.85);
+        rect(x, top, 2, 1.6, "#fff0c6");
+        if (j === 24) {
+          rect(x - 3, top - 9, 6, y - top + 23, "#111634");
+          glow(x, top - 9, 8, "#ff416aaa");
+          rect(x - 1, top - 10, 2, 2, "#fff");
+        }
+      }
+    }
     const end = items.length ? +range.value : 0,
       start = max(0, end - 64),
       blocks = items.slice(start, end).map((row, k) => ({
@@ -182,8 +255,10 @@ export function mount(cv, fx, tip, pick, manual) {
       ),
       extent = (size + 1) * side - 1;
     const scale =
-        min(w / (extent * 1.54 + 1), h / (extent * 0.58 + 4.25)) * zoom,
-      cy = h * 0.66,
+        min(w / (extent * 1.54 + 1), h / (extent * 0.58 + 4.25)) *
+        (w > 850 ? 1.08 : 1) *
+        zoom,
+      cy = h * (w > 850 ? 0.67 : 0.61),
       rot = cos(yaw),
       s = sin(yaw),
       alt = Math.sqrt(1 - tilt * tilt),
@@ -575,7 +650,8 @@ export function mount(cv, fx, tip, pick, manual) {
   resize.observe(cv);
   raf = requestAnimationFrame(loop);
   return {
-    update(rows, changes, repos, n, grow, flight, paused, release) {
+    update(rows, changes, repos, n, grow, flight, paused, release, lighting) {
+      sky = lighting;
       items = rows;
       stats = changes;
       records = repos;

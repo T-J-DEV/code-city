@@ -15,6 +15,7 @@ export function mount(
     fly: boolean,
     paused: boolean,
     release: boolean,
+    sky: import("./lighting").Sky,
   ): void;
   zoomBy(k: number): void;
   destroy(): void;

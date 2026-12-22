@@ -1,3 +1,4 @@
+import { Lighting, type Sky } from "./lighting";
 import stories from "./stories.json";
 import {
   Component,
@@ -16,10 +17,11 @@ import { Feed } from "./feed";
 import { mount } from "./skyline";
 @Component({
   selector: "app-root",
-  imports: [DatePipe, DecimalPipe, A11yModule],
+  imports: [Lighting, DatePipe, DecimalPipe, A11yModule],
   templateUrl: "./app.html",
 })
 export class App {
+  sky = signal<Sky>("Sunset");
   feed = inject(Feed);
   data = this.feed.data;
   repo = signal("");
@@ -47,6 +49,9 @@ export class App {
   );
   current = computed(() => this.commits()[this.n() - 1]);
   readonly stories: Record<string, string> = stories;
+  scale(lines: number) {
+    return Math.min(23, Math.log2(1 + lines) * 1.7);
+  }
   projectName(name: string) {
     return name === "poe2-tracker"
       ? "Path of Exile 2 Tracker"
@@ -170,6 +175,7 @@ export class App {
         this.fly(),
         this.paused(),
         release !== last,
+        this.sky(),
       );
       last = release;
     });

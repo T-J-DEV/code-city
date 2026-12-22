@@ -14,7 +14,7 @@
     <option [value]="name">{{ projectName(name) }}</option>
     }
   </select>
-  <button class="open" (click)="drawer.showModal()">Activity ☰</button>
+  <button class="open" (click)="drawer.showModal()">Activity &nbsp;☰</button>
 </header>
 <main>
   <section aria-label="City explorer">
@@ -25,12 +25,13 @@
       ></canvas
       ><canvas #fx aria-hidden="true"></canvas><span #tip hidden></span>
       <div class="intro">
-        <strong>Every tower is an update.</strong>
+        <strong>A city built <i>in code.</i></strong>
         <p>
-          Explore Kempy’s projects. Drag to rotate the city or pick a tower to
+          Each tower marks a project update. Drag to rotate or select a tower to
           see what changed.
         </p>
       </div>
+      <app-lighting [(choice)]="sky" />
       <div class="tools">
         <button (click)="orbit()">{{ fly() ? "Stop" : "Flyover" }}</button
         ><button aria-label="Zoom out" (click)="renderer()?.zoomBy(0.85)">
@@ -69,17 +70,28 @@
     }
     <div class="timeline">
       <button [disabled]="!n()" (click)="replay()">
-        {{ playing() ? "Pause" : "Watch it grow" }}</button
-      ><input
-        #range
-        type="range"
-        aria-label="Update timeline"
-        min="1"
-        [max]="commits().length || 1"
-        [value]="n()"
-        [disabled]="!n()"
-        (input)="seek(range.valueAsNumber)"
-      /><output>{{ n() }} / {{ commits().length }}</output
+        {{ playing() ? "Pause" : "▶ Watch it grow" }}
+      </button>
+      <div class="track">
+        <div aria-hidden="true" class="ticks">
+          @for (item of commits(); track $index) {<i
+            [class.lit]="$index<n()"
+            [style.height.px]="data()[1][item[1]] ? 7 + scale(data()[1][item[1]][0]+data()[1][item[1]][1]) : 7"
+          ></i
+          >}
+        </div>
+        <input
+          #range
+          type="range"
+          aria-label="Update timeline"
+          min="1"
+          [max]="commits().length || 1"
+          [value]="n()"
+          [disabled]="!n()"
+          (input)="seek(range.valueAsNumber)"
+        />
+      </div>
+      <output>{{ n() }} / {{ commits().length }}</output
       ><button (click)="seek(null)">Latest</button>
     </div>
   </section>
